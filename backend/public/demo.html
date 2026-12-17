@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentez-moi — API Test Harness (Demo Sementara)</title>
+    <link rel="stylesheet" href="/demo.css" />
+    <script src="/demo.js" defer></script>
+</head>
+
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Sentez-moi</h1>
+            <p class="subtitle">Masih Demo</p>
+        </div>
+        <span id="health-badge" class="badge badge-neutral">Memeriksa API...</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-head">
+                <h2>1. Autentikasi (Google OAuth 2.0 / OIDC &amp; JWT Internal)</h2>
+                <a class="btn btn-secondary" href="/api/auth/google" target="_blank" rel="noopener noreferrer">
+                    Login Google (Tab Baru)
+                </a>
+            </div>
+            <p class="hint">
+                Klik <strong>Login Google</strong>, salin nilai <code>data.accessToken</code> dari respons JSON di tab
+                baru, lalu tempel di bawah (disimpan sementara di <code>sessionStorage</code> tab ini).
+            </p>
+            <div class="row">
+                <input id="token-input" type="password" placeholder="Tempel JWT internal (data.accessToken)"
+                    autocomplete="off" />
+                <button id="btn-save-token" class="btn btn-primary" type="button">Simpan &amp; Cek /me</button>
+                <button id="btn-clear-token" class="btn btn-ghost" type="button">Hapus</button>
+            </div>
+            <p id="auth-status" class="status-line">Belum terautentikasi.</p>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>2. Katalog Decant &amp; Stok Volume Botol Induk</h2>
+                <button id="btn-reload-products" class="btn btn-secondary" type="button">Muat Ulang</button>
+            </div>
+            <div id="products-list" class="grid-products"></div>
+        </section>
+
+        <div class="grid-two">
+            <section class="card">
+                <h2>3. Keranjang Uji</h2>
+                <div id="cart-list" class="stack-sm">
+                    <p class="hint">Keranjang masih kosong. Pilih varian dari katalog di atas.</p>
+                </div>
+                <p id="cart-warning" class="warning hidden"></p>
+                <div class="summary">
+                    <div class="summary-row"><span>Total Berat</span><strong id="summary-weight">0 g</strong></div>
+                    <div class="summary-row"><span>Subtotal Produk</span><strong id="summary-subtotal">Rp0</strong>
+                    </div>
+                    <div class="summary-row"><span>Ongkir Terpilih</span><strong id="summary-shipping">-</strong></div>
+                    <div class="summary-row summary-total"><span>Total Tagihan</span><strong
+                            id="summary-total">Rp0</strong></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>4. Ongkir RajaOngkir &amp; Checkout Midtrans Snap</h2>
+                <div class="form-grid">
+                    <label>
+                        ID Destinasi Komerce
+                        <input id="dest-input" type="text" value="46768" />
+                    </label>
+                    <label>
+                        Kurir
+                        <input id="courier-input" type="text" value="jne" />
+                    </label>
+                </div>
+                <p class="hint">
+                    <code>46768</code> (Malang) memanfaatkan cache ongkir agar kuota harian RajaOngkir tidak terkuras
+                    saat demo. Mengubah isi keranjang otomatis mereset tarif terpilih.
+                </p>
+                <button id="btn-check-shipping" class="btn btn-secondary full-width" type="button" disabled>
+                    Cek Ongkir (POST /api/shipping/cost)
+                </button>
+                <div id="shipping-rates" class="stack-sm margin-top"></div>
+
+                <hr class="divider" />
+
+                <label class="block-label">
+                    Alamat Pengiriman (min. 10 karakter)
+                    <textarea id="address-input" rows="2">Jl. Veteran No. 10, Lowokwaru, Kota Malang</textarea>
+                </label>
+                <button id="btn-checkout" class="btn btn-primary full-width margin-top" type="button" disabled>
+                    Checkout &amp; Buat Snap (POST /api/orders/checkout)
+                </button>
+                <div id="checkout-result" class="result-box hidden"></div>
+            </section>
+        </div>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>5. Riwayat Pesanan Saya (GET /api/orders)</h2>
+                <button id="btn-reload-orders" class="btn btn-secondary" type="button">Muat Ulang</button>
+            </div>
+            <div id="orders-list" class="stack-sm">
+                <p class="hint">Simpan token terlebih dahulu untuk memuat pesanan.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>Log Respons API (Tanpa Header Authorization)</h2>
+                <button id="btn-clear-log" class="btn btn-ghost" type="button">Bersihkan Log</button>
+            </div>
+            <pre id="debug-log" class="log-box">Menunggu aktivitas...</pre>
+        </section>
+    </main>
+</body>
+
+</html>
